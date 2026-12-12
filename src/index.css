@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-mute: #a3a3a3;
+  --color-surface: #171717;
+  --color-line: #262626;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; background: var(--color-ink); }
+  body { background: var(--color-ink); color: var(--color-paper); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  section[id] { scroll-margin-top: 64px; }
+  ::selection { background: #fff; color: #000; }
+  button:not(:disabled) { cursor: pointer; }
+}
+
+@utility shell { margin-inline: auto; width: 100%; max-width: 80rem; padding-inline: 1.25rem; }
+@utility display { font-weight: 650; letter-spacing: -0.045em; line-height: 0.95; text-wrap: balance; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; height: 3rem; padding-inline: 1.5rem; border-radius: 6px; font-weight: 550; font-size: .9375rem; transition: background-color .18s, border-color .18s, color .18s; }
+.btn-solid { background: #fff; color: #000; }
+.btn-solid:hover { background: #d4d4d4; }
+.btn-ghost { border: 1px solid #3a3a3a; }
+.btn-ghost:hover { border-color: #fff; }
+
+/* The caret borrows its proportions from the slot cut into the logo. */
+.slot { display: inline-block; width: .17em; height: .72em; margin-left: .08em; border-radius: .04em; background: currentColor; animation: blink 1.15s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+.fade-in { animation: fade .35s ease both; }
+@keyframes fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
